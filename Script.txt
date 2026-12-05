@@ -1,0 +1,1150 @@
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local plr = Players.LocalPlayer
+local plrGui = plr:WaitForChild("PlayerGui")
+
+
+local MainThemeColor = Color3.new(0.141176, 0.0666667, 0.239216)
+local OutlineColor = Color3.new(0.658824, 0.333333, 0.968627)
+
+local ClickSoundId = "rbxassetid://116080744084010"
+
+local HoverInfo = TweenInfo.new(
+	0.15,
+	Enum.EasingStyle.Quint,
+	Enum.EasingDirection.Out
+)
+
+
+
+local MainGui = Instance.new("ScreenGui")
+MainGui.Name = "KVZ"
+MainGui.Parent = plrGui
+MainGui.Enabled = false
+MainGui.IgnoreGuiInset = true
+MainGui.DisplayOrder = 100
+
+
+local function PlayClickSound()
+	local Sound = Instance.new("Sound")
+	Sound.SoundId = ClickSoundId
+	Sound.Volume = 0.5
+	Sound.Parent = MainGui
+	Sound:Play()
+
+	Sound.Ended:Connect(function()
+		Sound:Destroy()
+	end)
+end
+
+
+local function AddButtonEffects(Button, HoverScale)
+	HoverScale = HoverScale or 1.07
+
+	local Scale = Instance.new("UIScale")
+	Scale.Scale = 1
+	Scale.Parent = Button
+
+	Button.MouseEnter:Connect(function()
+		TweenService:Create(Scale, HoverInfo, {
+			Scale = HoverScale
+		}):Play()
+	end)
+
+	Button.MouseLeave:Connect(function()
+		TweenService:Create(Scale, HoverInfo, {
+			Scale = 1
+		}):Play()
+	end)
+
+	
+	Button.MouseButton1Down:Connect(function()
+		PlayClickSound()
+	end)
+end
+
+
+
+local function MakeDraggable(Object, DragArea)
+	local Dragging = false
+	local DragStart
+	local StartPosition
+
+	DragArea.InputBegan:Connect(function(Input)
+		if Input.UserInputType == Enum.UserInputType.MouseButton1
+			or Input.UserInputType == Enum.UserInputType.Touch then
+
+			Dragging = true
+			DragStart = Input.Position
+			StartPosition = Object.Position
+
+			Input.Changed:Connect(function()
+				if Input.UserInputState == Enum.UserInputState.End then
+					Dragging = false
+				end
+			end)
+		end
+	end)
+
+	UserInputService.InputChanged:Connect(function(Input)
+		if not Dragging then
+			return
+		end
+
+		if Input.UserInputType == Enum.UserInputType.MouseMovement
+			or Input.UserInputType == Enum.UserInputType.Touch then
+
+			local Delta = Input.Position - DragStart
+
+			Object.Position = UDim2.new(
+				StartPosition.X.Scale,
+				StartPosition.X.Offset + Delta.X,
+				StartPosition.Y.Scale,
+				StartPosition.Y.Offset + Delta.Y
+			)
+		end
+	end)
+end
+
+
+
+local function CreateMainWindow()
+
+	local MainFrame = Instance.new("Frame")
+	MainFrame.Name = "MainWindow"
+	MainFrame.Parent = MainGui
+	MainFrame.Size = UDim2.fromScale(0.65, 0.75)
+	MainFrame.Position = UDim2.fromScale(0.5, 0.5)
+	MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+	MainFrame.BackgroundColor3 = MainThemeColor
+	MainFrame.BorderSizePixel = 0
+
+	local MainCorner = Instance.new("UICorner")
+	MainCorner.CornerRadius = UDim.new(0, 12)
+	MainCorner.Parent = MainFrame
+
+	local MainStroke = Instance.new("UIStroke")
+	MainStroke.Color = OutlineColor
+	MainStroke.Thickness = 1.5
+	MainStroke.Parent = MainFrame
+
+	
+
+	local TopBar = Instance.new("Frame")
+	TopBar.Name = "TopBar"
+	TopBar.Parent = MainFrame
+	TopBar.Size = UDim2.new(1, 0, 0, 40)
+	TopBar.BackgroundColor3 = OutlineColor
+	TopBar.BorderSizePixel = 0
+
+	local TopCorner = Instance.new("UICorner")
+	TopCorner.CornerRadius = UDim.new(0, 10)
+	TopCorner.Parent = TopBar
+
+	local TopCover = Instance.new("Frame")
+	TopCover.Parent = TopBar
+	TopCover.Size = UDim2.new(1, 0, 0, 10)
+	TopCover.Position = UDim2.new(0, 0, 1, -10)
+	TopCover.BackgroundColor3 = OutlineColor
+	TopCover.BorderSizePixel = 0
+
+	local Title = Instance.new("TextLabel")
+	Title.Parent = TopBar
+	Title.Size = UDim2.new(0, 100, 1, 0)
+	Title.Position = UDim2.fromOffset(12, 0)
+	Title.BackgroundTransparency = 1
+	Title.Text = "KVZ"
+	Title.TextColor3 = Color3.new(1, 1, 1)
+	Title.TextSize = 20
+	Title.Font = Enum.Font.GothamBold
+	Title.TextXAlignment = Enum.TextXAlignment.Left
+
+	
+
+	local MinimizeButton = Instance.new("TextButton")
+	MinimizeButton.Name = "MinimizeButton"
+	MinimizeButton.Parent = TopBar
+	MinimizeButton.Size = UDim2.fromOffset(35, 30)
+	MinimizeButton.Position = UDim2.new(1, -78, 0, 5)
+	MinimizeButton.BackgroundColor3 = MainThemeColor
+	MinimizeButton.Text = "-"
+	MinimizeButton.TextColor3 = Color3.new(1, 1, 1)
+	MinimizeButton.TextSize = 22
+	MinimizeButton.Font = Enum.Font.GothamBold
+	MinimizeButton.AutoButtonColor = false
+
+	local MinCorner = Instance.new("UICorner")
+	MinCorner.CornerRadius = UDim.new(0, 6)
+	MinCorner.Parent = MinimizeButton
+
+	local MinStroke = Instance.new("UIStroke")
+	MinStroke.Color = OutlineColor
+	MinStroke.Thickness = 1.5
+	MinStroke.Parent = MinimizeButton
+
+	AddButtonEffects(MinimizeButton, 1.08)
+
+	
+
+	local CloseButton = Instance.new("TextButton")
+	CloseButton.Name = "CloseButton"
+	CloseButton.Parent = TopBar
+	CloseButton.Size = UDim2.fromOffset(35, 30)
+	CloseButton.Position = UDim2.new(1, -38, 0, 5)
+	CloseButton.BackgroundColor3 = MainThemeColor
+	CloseButton.Text = "X"
+	CloseButton.TextColor3 = Color3.new(1, 1, 1)
+	CloseButton.TextSize = 16
+	CloseButton.Font = Enum.Font.GothamBold
+	CloseButton.AutoButtonColor = false
+
+	local CloseCorner = Instance.new("UICorner")
+	CloseCorner.CornerRadius = UDim.new(0, 6)
+	CloseCorner.Parent = CloseButton
+
+	local CloseStroke = Instance.new("UIStroke")
+	CloseStroke.Color = OutlineColor
+	CloseStroke.Thickness = 1.5
+	CloseStroke.Parent = CloseButton
+
+	AddButtonEffects(CloseButton, 1.08)
+
+	
+
+	local GamesFrame = Instance.new("ScrollingFrame")
+	GamesFrame.Name = "GAMES"
+	GamesFrame.Parent = MainFrame
+	GamesFrame.Size = UDim2.new(0.3, -15, 1, -60)
+	GamesFrame.Position = UDim2.fromOffset(10, 50)
+	GamesFrame.BackgroundTransparency = 1
+	GamesFrame.BorderSizePixel = 0
+	GamesFrame.ScrollBarThickness = 3
+	GamesFrame.ScrollBarImageColor3 = OutlineColor
+	GamesFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	GamesFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+
+	local GamesCorner = Instance.new("UICorner")
+	GamesCorner.CornerRadius = UDim.new(0, 8)
+	GamesCorner.Parent = GamesFrame
+
+	local GamesStroke = Instance.new("UIStroke")
+	GamesStroke.Color = OutlineColor
+	GamesStroke.Thickness = 1.5
+	GamesStroke.Parent = GamesFrame
+
+	local GamesTitle = Instance.new("TextLabel")
+	GamesTitle.Name = "GamesTitle"
+	GamesTitle.Parent = GamesFrame
+	GamesTitle.Size = UDim2.new(1, -10, 0, 30)
+	GamesTitle.Position = UDim2.fromOffset(5, 5)
+	GamesTitle.BackgroundTransparency = 1
+	GamesTitle.Text = "GAMES"
+	GamesTitle.TextColor3 = Color3.new(1, 1, 1)
+	GamesTitle.TextSize = 15
+	GamesTitle.Font = Enum.Font.GothamBold
+
+	local GameList = Instance.new("Frame")
+	GameList.Name = "GameList"
+	GameList.Parent = GamesFrame
+	GameList.Position = UDim2.fromOffset(5, 40)
+	GameList.Size = UDim2.new(1, -10, 0, 0)
+	GameList.AutomaticSize = Enum.AutomaticSize.Y
+	GameList.BackgroundTransparency = 1
+
+	local GameLayout = Instance.new("UIListLayout")
+	GameLayout.Parent = GameList
+	GameLayout.Padding = UDim.new(0, 6)
+	GameLayout.SortOrder = Enum.SortOrder.LayoutOrder
+
+	
+
+	local FunctionsFrame = Instance.new("Frame")
+	FunctionsFrame.Name = "Functions"
+	FunctionsFrame.Parent = MainFrame
+	FunctionsFrame.Size = UDim2.new(0.7, -20, 1, -60)
+	FunctionsFrame.Position = UDim2.new(0.3, 5, 0, 50)
+	FunctionsFrame.BackgroundTransparency = 1
+	FunctionsFrame.BorderSizePixel = 0
+
+	local FunctionsCorner = Instance.new("UICorner")
+	FunctionsCorner.CornerRadius = UDim.new(0, 8)
+	FunctionsCorner.Parent = FunctionsFrame
+
+	local FunctionsStroke = Instance.new("UIStroke")
+	FunctionsStroke.Color = OutlineColor
+	FunctionsStroke.Thickness = 1.5
+	FunctionsStroke.Parent = FunctionsFrame
+
+	local FunctionsTitle = Instance.new("TextLabel")
+	FunctionsTitle.Name = "FunctionsTitle"
+	FunctionsTitle.Parent = FunctionsFrame
+	FunctionsTitle.Size = UDim2.new(1, -10, 0, 30)
+	FunctionsTitle.Position = UDim2.fromOffset(5, 5)
+	FunctionsTitle.BackgroundTransparency = 1
+	FunctionsTitle.Text = "FUNCTIONS"
+	FunctionsTitle.TextColor3 = Color3.new(1, 1, 1)
+	FunctionsTitle.TextSize = 15
+	FunctionsTitle.Font = Enum.Font.GothamBold
+
+	
+
+	local FloatingButton = Instance.new("TextButton")
+	FloatingButton.Name = "FloatingButton"
+	FloatingButton.Parent = MainGui
+	FloatingButton.Size = UDim2.fromOffset(55, 55)
+	FloatingButton.Position = UDim2.new(0, 30, 0.5, 0)
+	FloatingButton.AnchorPoint = Vector2.new(0, 0.5)
+	FloatingButton.BackgroundColor3 = MainThemeColor
+	FloatingButton.Text = "KVZ"
+	FloatingButton.TextColor3 = Color3.new(1, 1, 1)
+	FloatingButton.TextSize = 16
+	FloatingButton.Font = Enum.Font.GothamBold
+	FloatingButton.Visible = false
+	FloatingButton.AutoButtonColor = false
+
+	local FloatCorner = Instance.new("UICorner")
+	FloatCorner.CornerRadius = UDim.new(0, 10)
+	FloatCorner.Parent = FloatingButton
+
+	local FloatStroke = Instance.new("UIStroke")
+	FloatStroke.Color = OutlineColor
+	FloatStroke.Thickness = 1.5
+	FloatStroke.Parent = FloatingButton
+
+	AddButtonEffects(FloatingButton, 1.08)
+
+
+	MakeDraggable(MainFrame, TopBar)
+	MakeDraggable(FloatingButton, FloatingButton)
+
+
+
+	local Minimized = false
+	local OriginalSize = MainFrame.Size
+
+	local function Minimize()
+		if Minimized then
+			return
+		end
+
+		Minimized = true
+
+		FloatingButton.Visible = true
+		FloatingButton.BackgroundTransparency = 1
+		FloatingButton.TextTransparency = 1
+		FloatingButton.Size = UDim2.fromOffset(10, 10)
+
+		MainFrame.ClipsDescendants = true
+
+		local ShrinkTween = TweenService:Create(
+			MainFrame,
+			TweenInfo.new(0.35, Enum.EasingStyle.Quint, Enum.EasingDirection.In),
+			{
+				Size = UDim2.fromOffset(10, 10),
+				BackgroundTransparency = 1
+			}
+		)
+
+		local FloatTween = TweenService:Create(
+			FloatingButton,
+			TweenInfo.new(0.35, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+			{
+				Size = UDim2.fromOffset(55, 55),
+				BackgroundTransparency = 0,
+				TextTransparency = 0
+			}
+		)
+
+		ShrinkTween:Play()
+		FloatTween:Play()
+
+		task.delay(0.35, function()
+			MainFrame.Visible = false
+			MainFrame.Size = OriginalSize
+			MainFrame.BackgroundTransparency = 0
+			MainFrame.ClipsDescendants = false
+		end)
+	end
+
+	
+
+	local function Restore()
+		if not Minimized then
+			return
+		end
+
+		Minimized = false
+		FloatingButton.Visible = false
+
+		MainFrame.Visible = true
+		MainFrame.Size = UDim2.fromOffset(10, 10)
+		MainFrame.BackgroundTransparency = 1
+
+		local RestoreTween = TweenService:Create(
+			MainFrame,
+			TweenInfo.new(0.4, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+			{
+				Size = OriginalSize,
+				BackgroundTransparency = 0
+			}
+		)
+
+		RestoreTween:Play()
+	end
+
+	MinimizeButton.MouseButton1Click:Connect(Minimize)
+	FloatingButton.MouseButton1Click:Connect(Restore)
+
+	CloseButton.MouseButton1Click:Connect(function()
+		MainGui.Enabled = false
+	end)
+
+	return GamesFrame, GameList, FunctionsFrame
+end
+
+
+local GamesFrame, GameList, FunctionsFrame = CreateMainWindow()
+
+
+
+local Games = {}
+local SelectedGame = nil
+local GameOrder = 0
+
+local function RunCommand(Command, ...)
+	local Arguments = table.pack(...)
+
+	task.spawn(function()
+		local Success, ErrorMessage = pcall(function()
+			Command(table.unpack(Arguments, 1, Arguments.n))
+		end)
+
+		if not Success then
+			warn("[KVZ Function Error]:", ErrorMessage)
+		end
+	end)
+end
+
+
+
+local function SelectGame(Game)
+	SelectedGame = Game
+
+	for _, ExistingGame in ipairs(Games) do
+		ExistingGame.Button.BackgroundColor3 =
+			ExistingGame == Game and OutlineColor or MainThemeColor
+
+		ExistingGame.FunctionPanel.Visible =
+			ExistingGame == Game
+	end
+
+	FunctionsFrame:FindFirstChild("FunctionsTitle").Text =
+		"FUNCTIONS - " .. Game.Title
+end
+
+
+
+
+local function CreateGame(Title, Icon)
+
+	GameOrder += 1
+
+	local Game = {
+		Title = Title,
+		Icon = Icon,
+		Functions = {},
+		Order = GameOrder
+	}
+
+
+	local GameButton = Instance.new("TextButton")
+	GameButton.Name = Title
+	GameButton.Parent = GameList
+	GameButton.Size = UDim2.new(1, 0, 0, 40)
+	GameButton.BackgroundColor3 = Color3.new(0.4, 0.3, 0.5)
+	GameButton.Text = ""
+	GameButton.AutoButtonColor = false
+	GameButton.LayoutOrder = GameOrder
+
+	local GameCorner = Instance.new("UICorner")
+	GameCorner.CornerRadius = UDim.new(0, 7)
+	GameCorner.Parent = GameButton
+
+	local GameStroke = Instance.new("UIStroke")
+	GameStroke.Color = OutlineColor
+	GameStroke.Thickness = 1.5
+	GameStroke.Parent = GameButton
+
+
+	if Icon ~= nil then
+
+		if type(Icon) == "number" then
+
+			local GameIcon = Instance.new("ImageLabel")
+			GameIcon.Parent = GameButton
+			GameIcon.Size = UDim2.fromOffset(24, 24)
+			GameIcon.Position = UDim2.fromOffset(8, 8)
+			GameIcon.BackgroundTransparency = 1
+			GameIcon.Image = "rbxassetid://" .. tostring(Icon)
+			GameIcon.ScaleType = Enum.ScaleType.Fit
+
+		elseif type(Icon) == "string" then
+		
+
+			local GameIcon = Instance.new("TextLabel")
+			GameIcon.Parent = GameButton
+			GameIcon.Size = UDim2.fromOffset(30, 40)
+			GameIcon.Position = UDim2.fromOffset(5, 0)
+			GameIcon.BackgroundTransparency = 1
+			GameIcon.Text = Icon
+			GameIcon.TextSize = 19
+			GameIcon.Font = Enum.Font.Gotham
+
+		else
+			warn("[KVZ] Invalid icon for game:", Title)
+		end
+	end
+
+
+	local GameName = Instance.new("TextLabel")
+	GameName.Parent = GameButton
+
+	if Icon == nil then
+		GameName.Position = UDim2.fromOffset(10, 0)
+		GameName.Size = UDim2.new(1, -20, 1, 0)
+	else
+		GameName.Position = UDim2.fromOffset(42, 0)
+		GameName.Size = UDim2.new(1, -47, 1, 0)
+	end
+
+	GameName.BackgroundTransparency = 1
+	GameName.Text = Title
+	GameName.TextColor3 = Color3.new(1, 1, 1)
+	GameName.TextSize = 13
+	GameName.Font = Enum.Font.GothamBold
+	GameName.TextXAlignment = Enum.TextXAlignment.Left
+
+	AddButtonEffects(GameButton, 1.04)
+
+	Game.Button = GameButton
+
+
+	local FunctionPanel = Instance.new("ScrollingFrame")
+	FunctionPanel.Name = Title .. "_Functions"
+	FunctionPanel.Parent = FunctionsFrame
+	FunctionPanel.Position = UDim2.fromOffset(5, 40)
+	FunctionPanel.Size = UDim2.new(1, -10, 1, -45)
+	FunctionPanel.BackgroundTransparency = 1
+	FunctionPanel.BorderSizePixel = 0
+	FunctionPanel.ScrollBarThickness = 3
+	FunctionPanel.ScrollBarImageColor3 = OutlineColor
+	FunctionPanel.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	FunctionPanel.CanvasSize = UDim2.new(0, 0, 0, 0)
+	FunctionPanel.Visible = false
+
+	local FunctionLayout = Instance.new("UIListLayout")
+	FunctionLayout.Parent = FunctionPanel
+	FunctionLayout.Padding = UDim.new(0, 8)
+	FunctionLayout.SortOrder = Enum.SortOrder.LayoutOrder
+
+	local FunctionPadding = Instance.new("UIPadding")
+	FunctionPadding.Parent = FunctionPanel
+	FunctionPadding.PaddingTop = UDim.new(0, 4)
+	FunctionPadding.PaddingBottom = UDim.new(0, 4)
+	FunctionPadding.PaddingLeft = UDim.new(0, 3)
+	FunctionPadding.PaddingRight = UDim.new(0, 3)
+
+	Game.FunctionPanel = FunctionPanel
+
+	table.insert(Games, Game)
+
+	GameButton.MouseButton1Click:Connect(function()
+		SelectGame(Game)
+	end)
+
+	if not SelectedGame then
+		SelectGame(Game)
+	end
+
+	return Game
+end
+
+
+local function CreateFunction(Game, FunctionType, Title, Command, Config)
+
+	Config = Config or {}
+
+	assert(type(Game) == "table", "Game must come from CreateGame()")
+	assert(Game.FunctionPanel, "Invalid game")
+	assert(type(Command) == "function", "Command must be a function")
+
+	FunctionType = string.lower(FunctionType)
+
+	local AllowedTypes = {
+		button = true,
+		switch = true,
+		slider = true,
+		dropdown = true
+	}
+
+	assert(AllowedTypes[FunctionType], "Unknown function type: " .. FunctionType)
+
+	local Function = {
+		Title = Title,
+		Type = FunctionType,
+		Command = Command,
+		Config = Config
+	}
+
+	table.insert(Game.Functions, Function)
+
+
+	local Row = Instance.new("Frame")
+	Row.Name = Title
+	Row.Parent = Game.FunctionPanel
+	Row.BackgroundColor3 = MainThemeColor
+	Row.BorderSizePixel = 0
+	Row.Size = UDim2.new(1, -5, 0, 48)
+
+	local RowCorner = Instance.new("UICorner")
+	RowCorner.CornerRadius = UDim.new(0, 7)
+	RowCorner.Parent = Row
+
+	local RowStroke = Instance.new("UIStroke")
+	RowStroke.Color = OutlineColor
+	RowStroke.Thickness = 1
+	RowStroke.Parent = Row
+
+	Function.Frame = Row
+
+
+	local FunctionName = Instance.new("TextLabel")
+	FunctionName.Name = "FunctionName"
+	FunctionName.Parent = Row
+	FunctionName.Size = UDim2.new(0.55, -5, 1, 0)
+	FunctionName.Position = UDim2.fromOffset(10, 0)
+	FunctionName.BackgroundTransparency = 1
+	FunctionName.Text = Title
+	FunctionName.TextColor3 = Color3.new(1, 1, 1)
+	FunctionName.TextSize = 13
+	FunctionName.Font = Enum.Font.GothamBold
+	FunctionName.TextXAlignment = Enum.TextXAlignment.Left
+
+
+	if FunctionType == "button" then
+
+		local Button = Instance.new("TextButton")
+		Button.Name = "Execute"
+		Button.Parent = Row
+		Button.Size = UDim2.new(0, 95, 0, 30)
+		Button.Position = UDim2.new(1, -105, 0.5, -15)
+		Button.BackgroundColor3 = OutlineColor
+		Button.Text = "RUN"
+		Button.TextColor3 = Color3.new(1, 1, 1)
+		Button.TextSize = 12
+		Button.Font = Enum.Font.GothamBold
+		Button.AutoButtonColor = false
+
+		local Corner = Instance.new("UICorner")
+		Corner.CornerRadius = UDim.new(0, 6)
+		Corner.Parent = Button
+
+		AddButtonEffects(Button, 1.06)
+
+		Button.MouseButton1Click:Connect(function()
+			RunCommand(Command)
+		end)
+
+		Function.Control = Button
+
+
+	elseif FunctionType == "switch" then
+
+		local Enabled = Config.Default == true
+
+		local Switch = Instance.new("TextButton")
+		Switch.Name = "Switch"
+		Switch.Parent = Row
+		Switch.Size = UDim2.fromOffset(65, 28)
+		Switch.Position = UDim2.new(1, -75, 0.5, -14)
+		Switch.BackgroundColor3 = Enabled and OutlineColor or Color3.fromRGB(65, 55, 75)
+		Switch.Text = Enabled and "ON" or "OFF"
+		Switch.TextColor3 = Color3.new(1, 1, 1)
+		Switch.TextSize = 12
+		Switch.Font = Enum.Font.GothamBold
+		Switch.AutoButtonColor = false
+
+		local Corner = Instance.new("UICorner")
+		Corner.CornerRadius = UDim.new(0, 6)
+		Corner.Parent = Switch
+
+		AddButtonEffects(Switch, 1.06)
+
+		Switch.MouseButton1Click:Connect(function()
+			Enabled = not Enabled
+
+			Switch.Text = Enabled and "ON" or "OFF"
+
+			TweenService:Create(Switch, HoverInfo, {
+				BackgroundColor3 = Enabled and OutlineColor
+					or Color3.fromRGB(65, 55, 75)
+			}):Play()
+
+			RunCommand(Command, Enabled)
+		end)
+
+		Function.Control = Switch
+
+
+	elseif FunctionType == "slider" then
+
+		Row.Size = UDim2.new(1, -5, 0, 70)
+
+		local Min = Config.Min or 0
+		local Max = Config.Max or 100
+		local Step = Config.Step or 1
+
+		assert(Max > Min, "Slider Max must be greater than Min")
+		assert(Step > 0, "Slider Step must be greater than zero")
+
+		local Value = math.clamp(Config.Default or Min, Min, Max)
+
+		local ValueLabel = Instance.new("TextLabel")
+		ValueLabel.Parent = Row
+		ValueLabel.Size = UDim2.fromOffset(65, 22)
+		ValueLabel.Position = UDim2.new(1, -75, 0, 3)
+		ValueLabel.BackgroundTransparency = 1
+		ValueLabel.Text = tostring(Value)
+		ValueLabel.TextColor3 = OutlineColor
+		ValueLabel.TextSize = 12
+		ValueLabel.Font = Enum.Font.GothamBold
+		ValueLabel.TextXAlignment = Enum.TextXAlignment.Right
+
+		local Track = Instance.new("TextButton")
+		Track.Name = "SliderTrack"
+		Track.Parent = Row
+		Track.Size = UDim2.new(1, -20, 0, 8)
+		Track.Position = UDim2.fromOffset(10, 48)
+		Track.BackgroundColor3 = Color3.fromRGB(65, 55, 75)
+		Track.Text = ""
+		Track.AutoButtonColor = false
+
+		local TrackCorner = Instance.new("UICorner")
+		TrackCorner.CornerRadius = UDim.new(1, 0)
+		TrackCorner.Parent = Track
+
+		local Fill = Instance.new("Frame")
+		Fill.Parent = Track
+		Fill.BackgroundColor3 = OutlineColor
+		Fill.BorderSizePixel = 0
+
+		local FillCorner = Instance.new("UICorner")
+		FillCorner.CornerRadius = UDim.new(1, 0)
+		FillCorner.Parent = Fill
+
+		local Knob = Instance.new("Frame")
+		Knob.Parent = Track
+		Knob.Size = UDim2.fromOffset(16, 16)
+		Knob.AnchorPoint = Vector2.new(0.5, 0.5)
+		Knob.Position = UDim2.new(0, 0, 0.5, 0)
+		Knob.BackgroundColor3 = Color3.new(1, 1, 1)
+		Knob.BorderSizePixel = 0
+
+		local KnobCorner = Instance.new("UICorner")
+		KnobCorner.CornerRadius = UDim.new(1, 0)
+		KnobCorner.Parent = Knob
+
+		local function UpdateSlider(NewValue, CallCommand)
+			NewValue = math.clamp(NewValue, Min, Max)
+			NewValue = Min + math.floor((NewValue - Min) / Step + 0.5) * Step
+			NewValue = math.clamp(NewValue, Min, Max)
+
+			Value = NewValue
+
+			local Alpha = (Value - Min) / (Max - Min)
+
+			Fill.Size = UDim2.new(Alpha, 0, 1, 0)
+			Knob.Position = UDim2.new(Alpha, 0, 0.5, 0)
+			ValueLabel.Text = tostring(Value)
+
+			if CallCommand then
+				RunCommand(Command, Value)
+			end
+		end
+
+		local function SetSliderFromX(X)
+			local Alpha = math.clamp(
+				(X - Track.AbsolutePosition.X) / Track.AbsoluteSize.X,
+				0,
+				1
+			)
+
+			UpdateSlider(Min + (Max - Min) * Alpha, true)
+		end
+
+		local Sliding = false
+
+		Track.InputBegan:Connect(function(Input)
+			if Input.UserInputType == Enum.UserInputType.MouseButton1
+				or Input.UserInputType == Enum.UserInputType.Touch then
+
+				Sliding = true
+				SetSliderFromX(Input.Position.X)
+			end
+		end)
+
+		UserInputService.InputChanged:Connect(function(Input)
+			if Sliding then
+				if Input.UserInputType == Enum.UserInputType.MouseMovement
+					or Input.UserInputType == Enum.UserInputType.Touch then
+
+					SetSliderFromX(Input.Position.X)
+				end
+			end
+		end)
+
+		UserInputService.InputEnded:Connect(function(Input)
+			if Input.UserInputType == Enum.UserInputType.MouseButton1
+				or Input.UserInputType == Enum.UserInputType.Touch then
+
+				Sliding = false
+			end
+		end)
+
+		UpdateSlider(Value, false)
+
+		Function.Control = Track
+
+
+	elseif FunctionType == "dropdown" then
+
+		local Options = Config.Options or {"Option 1", "Option 2"}
+
+		assert(#Options > 0, "Dropdown needs at least one option")
+
+		local SelectedIndex = 1
+
+		if Config.Default then
+			for Index, Option in ipairs(Options) do
+				if Option == Config.Default then
+					SelectedIndex = Index
+					break
+				end
+			end
+		end
+
+		local Dropdown = Instance.new("TextButton")
+		Dropdown.Name = "Dropdown"
+		Dropdown.Parent = Row
+		Dropdown.Size = UDim2.new(0, 110, 0, 30)
+		Dropdown.Position = UDim2.new(1, -120, 0.5, -15)
+		Dropdown.BackgroundColor3 = OutlineColor
+		Dropdown.TextColor3 = Color3.new(1, 1, 1)
+		Dropdown.TextSize = 11
+		Dropdown.Font = Enum.Font.GothamBold
+		Dropdown.AutoButtonColor = false
+
+		local Corner = Instance.new("UICorner")
+		Corner.CornerRadius = UDim.new(0, 6)
+		Corner.Parent = Dropdown
+
+		local function UpdateDropdown()
+			Dropdown.Text = tostring(Options[SelectedIndex]) .. "  v"
+		end
+
+		UpdateDropdown()
+		AddButtonEffects(Dropdown, 1.06)
+
+		Dropdown.MouseButton1Click:Connect(function()
+			SelectedIndex += 1
+
+			if SelectedIndex > #Options then
+				SelectedIndex = 1
+			end
+
+			UpdateDropdown()
+			RunCommand(Command, Options[SelectedIndex])
+		end)
+
+		Function.Control = Dropdown
+	end
+
+	return Function
+end
+
+local function _Startup()
+
+	local StartupGui = Instance.new("ScreenGui")
+	StartupGui.Parent = plrGui
+	StartupGui.IgnoreGuiInset = true
+	StartupGui.DisplayOrder = 101
+
+	local Frame = Instance.new("Frame")
+	Frame.Parent = StartupGui
+	Frame.Size = UDim2.fromOffset(200, 100)
+	Frame.Position = UDim2.fromScale(0.5, 0.5)
+	Frame.AnchorPoint = Vector2.new(0.5, 0.5)
+	Frame.BackgroundColor3 = MainThemeColor
+	Frame.BackgroundTransparency = 1
+
+	local Corner = Instance.new("UICorner")
+	Corner.CornerRadius = UDim.new(0, 12)
+	Corner.Parent = Frame
+
+	local Stroke = Instance.new("UIStroke")
+	Stroke.Color = OutlineColor
+	Stroke.Thickness = 1.5
+	Stroke.Transparency = 1
+	Stroke.Parent = Frame
+
+	local StartupTitle = Instance.new("TextLabel")
+	StartupTitle.Parent = Frame
+	StartupTitle.Size = UDim2.new(1, 0, 0, 45)
+	StartupTitle.Position = UDim2.fromScale(0, 0.12)
+	StartupTitle.BackgroundTransparency = 1
+	StartupTitle.Text = "KVZ"
+	StartupTitle.TextColor3 = Color3.new(1, 1, 1)
+	StartupTitle.TextSize = 30
+	StartupTitle.Font = Enum.Font.GothamBold
+	StartupTitle.TextTransparency = 1
+
+	local Subtext = Instance.new("TextLabel")
+	Subtext.Parent = Frame
+	Subtext.Size = UDim2.new(1, 0, 0, 25)
+	Subtext.Position = UDim2.fromScale(0, 0.58)
+	Subtext.BackgroundTransparency = 1
+	Subtext.Text = "Starting..."
+	Subtext.TextColor3 = Color3.fromRGB(235, 220, 255)
+	Subtext.TextSize = 13
+	Subtext.Font = Enum.Font.Gotham
+	Subtext.TextTransparency = 1
+
+	local FadeIn = TweenInfo.new(
+		0.5,
+		Enum.EasingStyle.Quint,
+		Enum.EasingDirection.Out
+	)
+
+	TweenService:Create(Frame, FadeIn, {
+		BackgroundTransparency = 0
+	}):Play()
+
+	TweenService:Create(Stroke, FadeIn, {
+		Transparency = 0
+	}):Play()
+
+	TweenService:Create(StartupTitle, FadeIn, {
+		TextTransparency = 0
+	}):Play()
+
+	TweenService:Create(Subtext, FadeIn, {
+		TextTransparency = 0
+	}):Play()
+
+	task.wait(5)
+
+	local FadeOut = TweenInfo.new(
+		1,
+		Enum.EasingStyle.Quint,
+		Enum.EasingDirection.In
+	)
+
+	TweenService:Create(Frame, FadeOut, {
+		BackgroundTransparency = 1
+	}):Play()
+
+	TweenService:Create(Stroke, FadeOut, {
+		Transparency = 1
+	}):Play()
+
+	TweenService:Create(StartupTitle, FadeOut, {
+		TextTransparency = 1
+	}):Play()
+
+	TweenService:Create(Subtext, FadeOut, {
+		TextTransparency = 1
+	}):Play()
+
+	task.wait(1)
+	StartupGui:Destroy()
+end
+
+_Startup()
+
+MainGui.Enabled = true
+
+--[[
+	CreateGame Format: local GameName = CreateGame("GameTitle", Icon)
+	
+	the icon can be a string / emoji, assetid, or nil
+	
+	CreateFunction Format: CreateFunction(Game, FunctionType, Title, Command, Config)
+	
+	Example with all function Types
+	
+	
+local MyGame = CreateGame("My Game", "🎮")
+
+-- BUTTON
+CreateFunction(MyGame, "button", "Fly", function()
+    print("Fly activated!")
+end)
+
+-- SWITCH
+CreateFunction(MyGame, "switch", "Infinite Jump", function(Enabled)
+    print("Infinite Jump:", Enabled)
+end)
+
+-- SLIDER
+CreateFunction(MyGame, "slider", "WalkSpeed", function(Value)
+    print("WalkSpeed:", Value)
+end, {
+    Min = 1,
+    Max = 100,
+    Default = 16,
+    Step = 1
+})
+
+-- DROPDOWN
+CreateFunction(MyGame, "dropdown", "Select Team", function(Selected)
+    print("Selected team:", Selected)
+end, {
+    Options = {"Red", "Blue", "Green"},
+    Default = "Red"
+})
+
+]]
+
+--==========================================================================================
+--UNIVERSAL
+
+local UniversalGame = CreateGame("Universal", nil)
+
+CreateFunction(UniversalGame, "switch", "Fly", function(Enabled)
+	if Enabled == true then
+		local Player = game.Players.LocalPlayer
+		local Character = Player.Character
+		local Root = Character and Character:FindFirstChild("HumanoidRootPart")
+
+		if not Root then return end
+
+		Player:SetAttribute("KVZ_FlyEnabled", true)
+
+		local UIS = game:GetService("UserInputService")
+
+		local FlyVelocity = Instance.new("BodyVelocity")
+		FlyVelocity.Name = "KVZ_FlyVelocity"
+		FlyVelocity.MaxForce = Vector3.new(100000, 100000, 100000)
+		FlyVelocity.Parent = Root
+
+		task.spawn(function()
+			while Player:GetAttribute("KVZ_FlyEnabled") and Root.Parent do
+				local Camera = workspace.CurrentCamera
+				local Direction = Vector3.zero
+
+				if UIS:IsKeyDown(Enum.KeyCode.W) then
+					Direction += Camera.CFrame.LookVector
+				end
+				if UIS:IsKeyDown(Enum.KeyCode.S) then
+					Direction -= Camera.CFrame.LookVector
+				end
+				if UIS:IsKeyDown(Enum.KeyCode.A) then
+					Direction -= Camera.CFrame.RightVector
+				end
+				if UIS:IsKeyDown(Enum.KeyCode.D) then
+					Direction += Camera.CFrame.RightVector
+				end
+				if UIS:IsKeyDown(Enum.KeyCode.Space) then
+					Direction += Vector3.yAxis
+				end
+				if UIS:IsKeyDown(Enum.KeyCode.LeftControl) then
+					Direction -= Vector3.yAxis
+				end
+
+				FlyVelocity.Velocity = Direction.Magnitude > 0
+					and Direction.Unit * 50
+					or Vector3.zero
+
+				task.wait()
+			end
+		end)
+
+	else
+		local Player = game.Players.LocalPlayer
+		Player:SetAttribute("KVZ_FlyEnabled", false)
+
+		local Character = Player.Character
+		local Root = Character and Character:FindFirstChild("HumanoidRootPart")
+
+		if Root then
+			local FlyVelocity = Root:FindFirstChild("KVZ_FlyVelocity")
+			if FlyVelocity then
+				FlyVelocity:Destroy()
+			end
+		end
+	end
+end)
+
+CreateFunction(UniversalGame, "slider", "WalkSpeed", function(Value)
+	local Player = game.Players.LocalPlayer
+	local Character = Player.Character
+	local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+	if Humanoid then
+		Humanoid.WalkSpeed = Value
+	end
+end, {
+	Min = 1,
+	Max = 100,
+	Default = 16,
+	Step = 1
+})
+
+CreateFunction(UniversalGame, "slider", "JumpPower", function(Value)
+	local Player = game.Players.LocalPlayer
+	local Character = Player.Character
+	local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+	if Humanoid then
+		Humanoid.UseJumpPower = true
+		Humanoid.JumpPower = Value
+	end
+end, {
+	Min = 1,
+	Max = 200,
+	Default = 50,
+	Step = 1
+})
+
+CreateFunction(UniversalGame, "switch", "Infinite Jump", function(Enabled)
+	local Player = game.Players.LocalPlayer
+	local UserInputService = game:GetService("UserInputService")
+
+	if _G.KVZInfiniteJumpConnection then
+		_G.KVZInfiniteJumpConnection:Disconnect()
+		_G.KVZInfiniteJumpConnection = nil
+	end
+
+	if Enabled then
+		_G.KVZInfiniteJumpConnection = UserInputService.JumpRequest:Connect(function()
+			local Character = Player.Character
+			local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+			if Humanoid then
+				Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+			end
+		end)
+	end
+end)
+
+--============================================================================================
+--Scripts
+
+local ScriptsGame = CreateGame("Scripts", nil)
+
+CreateFunction(ScriptsGame, "button", "Infinite Yield", function()
+	loadstring(game:HttpGet('https://raw.githubusercontent.com/DarkNetworks/Infinite-Yield/main/latest.lua'))()
+end)

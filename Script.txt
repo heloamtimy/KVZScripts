@@ -1145,6 +1145,10 @@ end)
 
 local ScriptsGame = CreateGame("Scripts", nil)
 
-CreateFunction(ScriptsGame, "button", "Infinite Yield", function()
-	loadstring(game:HttpGet('https://raw.githubusercontent.com/DarkNetworks/Infinite-Yield/main/latest.lua'))()
+CreateFunction(ScriptsGame, "button", "Cobalt Spy", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/Wortexios/CobaltSpy/refs/heads/main/Cobalt"))()
+end)
+
+CreateFunction(ScriptsGame, "button", "Dex", function()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/DarkNetworks/Infinite-Yield/refs/heads/main/dex.lua"))()
 end)

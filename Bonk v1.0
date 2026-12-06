@@ -1,0 +1,1055 @@
+local Prj_Bonk = {
+	Prj_Bonk = Instance.new("ScreenGui"),
+	Main = Instance.new("Frame"),
+	UICorner = Instance.new("UICorner"),
+	UIStroke = Instance.new("UIStroke"),
+	TopBar = Instance.new("Frame"),
+	UICorner_2 = Instance.new("UICorner"),
+	Title = Instance.new("TextLabel"),
+	Close = Instance.new("TextButton"),
+	UICorner_3 = Instance.new("UICorner"),
+	UIStroke_2 = Instance.new("UIStroke"),
+	Minimize = Instance.new("TextButton"),
+	UICorner_4 = Instance.new("UICorner"),
+	UIStroke_3 = Instance.new("UIStroke"),
+	Commands = Instance.new("ScrollingFrame"),
+	UIListLayout = Instance.new("UIListLayout"),
+	TemplateButton = Instance.new("Frame"),
+	UIStroke_4 = Instance.new("UIStroke"),
+	UICorner_5 = Instance.new("UICorner"),
+	Name = Instance.new("TextLabel"),
+	Button = Instance.new("TextButton"),
+	UICorner_6 = Instance.new("UICorner"),
+	UIStroke_5 = Instance.new("UIStroke"),
+	TemplateSwitch = Instance.new("Frame"),
+	UIStroke_6 = Instance.new("UIStroke"),
+	UICorner_7 = Instance.new("UICorner"),
+	Name_2 = Instance.new("TextLabel"),
+	Button_2 = Instance.new("TextButton"),
+	UICorner_8 = Instance.new("UICorner"),
+	UIStroke_7 = Instance.new("UIStroke"),
+	Startup = Instance.new("Frame"),
+	UICorner_9 = Instance.new("UICorner"),
+	UIStroke_8 = Instance.new("UIStroke"),
+	Title_2 = Instance.new("TextLabel"),
+	Subtitle = Instance.new("TextLabel"),
+}
+
+Prj_Bonk.Prj_Bonk.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+Prj_Bonk.Main.Parent = Prj_Bonk.Prj_Bonk
+Prj_Bonk.UICorner.Parent = Prj_Bonk.Main
+Prj_Bonk.UIStroke.Parent = Prj_Bonk.Main
+Prj_Bonk.TopBar.Parent = Prj_Bonk.Main
+Prj_Bonk.UICorner_2.Parent = Prj_Bonk.TopBar
+Prj_Bonk.Title.Parent = Prj_Bonk.TopBar
+Prj_Bonk.Close.Parent = Prj_Bonk.TopBar
+Prj_Bonk.UICorner_3.Parent = Prj_Bonk.Close
+Prj_Bonk.UIStroke_2.Parent = Prj_Bonk.Close
+Prj_Bonk.Minimize.Parent = Prj_Bonk.TopBar
+Prj_Bonk.UICorner_4.Parent = Prj_Bonk.Minimize
+Prj_Bonk.UIStroke_3.Parent = Prj_Bonk.Minimize
+Prj_Bonk.Commands.Parent = Prj_Bonk.Main
+Prj_Bonk.UIListLayout.Parent = Prj_Bonk.Commands
+Prj_Bonk.TemplateButton.Parent = Prj_Bonk.Commands
+Prj_Bonk.UIStroke_4.Parent = Prj_Bonk.TemplateButton
+Prj_Bonk.UICorner_5.Parent = Prj_Bonk.TemplateButton
+Prj_Bonk.Name.Parent = Prj_Bonk.TemplateButton
+Prj_Bonk.Button.Parent = Prj_Bonk.TemplateButton
+Prj_Bonk.UICorner_6.Parent = Prj_Bonk.Button
+Prj_Bonk.UIStroke_5.Parent = Prj_Bonk.Button
+Prj_Bonk.TemplateSwitch.Parent = Prj_Bonk.Commands
+Prj_Bonk.UIStroke_6.Parent = Prj_Bonk.TemplateSwitch
+Prj_Bonk.UICorner_7.Parent = Prj_Bonk.TemplateSwitch
+Prj_Bonk.Name_2.Parent = Prj_Bonk.TemplateSwitch
+Prj_Bonk.Button_2.Parent = Prj_Bonk.TemplateSwitch
+Prj_Bonk.UICorner_8.Parent = Prj_Bonk.Button_2
+Prj_Bonk.UIStroke_7.Parent = Prj_Bonk.Button_2
+Prj_Bonk.Startup.Parent = Prj_Bonk.Prj_Bonk
+Prj_Bonk.UICorner_9.Parent = Prj_Bonk.Startup
+Prj_Bonk.UIStroke_8.Parent = Prj_Bonk.Startup
+Prj_Bonk.Title_2.Parent = Prj_Bonk.Startup
+Prj_Bonk.Subtitle.Parent = Prj_Bonk.Startup
+
+Prj_Bonk.Prj_Bonk.Name = "Prj Bonk"
+Prj_Bonk.Prj_Bonk.ResetOnSpawn = true
+Prj_Bonk.Prj_Bonk.IgnoreGuiInset = false
+Prj_Bonk.Prj_Bonk.DisplayOrder = 0
+
+Prj_Bonk.Main.Name = "Main"
+Prj_Bonk.Main.ZIndex = 1
+Prj_Bonk.Main.Position = UDim2.new(0.5303455, 0, 0.472433448, 0)
+Prj_Bonk.Main.Size = UDim2.new(0, 450, 0, 275)
+Prj_Bonk.Main.BackgroundColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Main.BackgroundTransparency = 0.25
+Prj_Bonk.Main.Visible = false
+Prj_Bonk.Main.AnchorPoint = Vector2.new(0.5, 0.5)
+Prj_Bonk.Main.ClipsDescendants = false
+Prj_Bonk.Main.BorderSizePixel = 0
+
+Prj_Bonk.UICorner.Name = "UICorner"
+Prj_Bonk.UICorner.CornerRadius = UDim.new(0, 8)
+
+Prj_Bonk.UIStroke.Name = "UIStroke"
+Prj_Bonk.UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+Prj_Bonk.UIStroke.Color = Color3.fromRGB(50,50,50)
+Prj_Bonk.UIStroke.LineJoinMode = Enum.LineJoinMode.Round
+Prj_Bonk.UIStroke.Thickness = 3
+Prj_Bonk.UIStroke.Transparency = 0
+Prj_Bonk.UIStroke.Enabled = true
+
+Prj_Bonk.TopBar.Name = "TopBar"
+Prj_Bonk.TopBar.ZIndex = 1
+Prj_Bonk.TopBar.Position = UDim2.new(0, 0, 0, 0)
+Prj_Bonk.TopBar.Size = UDim2.new(0, 450, 0, 31)
+Prj_Bonk.TopBar.BackgroundColor3 = Color3.fromRGB(118,118,118)
+Prj_Bonk.TopBar.BackgroundTransparency = 0
+Prj_Bonk.TopBar.Visible = true
+Prj_Bonk.TopBar.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.TopBar.ClipsDescendants = false
+Prj_Bonk.TopBar.BorderSizePixel = 0
+
+Prj_Bonk.UICorner_2.Name = "UICorner"
+Prj_Bonk.UICorner_2.CornerRadius = UDim.new(0, 8)
+
+Prj_Bonk.Title.Name = "Title"
+Prj_Bonk.Title.ZIndex = 1
+Prj_Bonk.Title.Position = UDim2.new(0.0133333337, 0, 0.0833336636, 0)
+Prj_Bonk.Title.Size = UDim2.new(0, 114, 0, 25)
+Prj_Bonk.Title.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Title.BackgroundTransparency = 1
+Prj_Bonk.Title.Text = "Bonk v1.0"
+Prj_Bonk.Title.TextScaled = true
+Prj_Bonk.Title.TextSize = 14
+Prj_Bonk.Title.Font = Enum.Font.Arcade
+Prj_Bonk.Title.TextColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Title.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Title.TextStrokeTransparency = 1
+Prj_Bonk.Title.TextWrapped = true
+Prj_Bonk.Title.TextXAlignment = Enum.TextXAlignment.Center
+Prj_Bonk.Title.TextYAlignment = Enum.TextYAlignment.Center
+Prj_Bonk.Title.TextTransparency = 0
+Prj_Bonk.Title.Visible = true
+Prj_Bonk.Title.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.Title.ClipsDescendants = false
+
+Prj_Bonk.Close.Name = "Close"
+Prj_Bonk.Close.ZIndex = 1
+Prj_Bonk.Close.Position = UDim2.new(0.942000031, 0, 0.470580548, 0)
+Prj_Bonk.Close.Size = UDim2.new(0, 20, 0, 20)
+Prj_Bonk.Close.BackgroundColor3 = Color3.fromRGB(255,0,0)
+Prj_Bonk.Close.BackgroundTransparency = 0
+Prj_Bonk.Close.Text = ""
+Prj_Bonk.Close.TextScaled = false
+Prj_Bonk.Close.TextSize = 14
+Prj_Bonk.Close.Font = Enum.Font.SourceSans
+Prj_Bonk.Close.TextColor3 = Color3.fromRGB(255,0,0)
+Prj_Bonk.Close.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Close.TextStrokeTransparency = 1
+Prj_Bonk.Close.TextWrapped = false
+Prj_Bonk.Close.TextXAlignment = Enum.TextXAlignment.Center
+Prj_Bonk.Close.TextYAlignment = Enum.TextYAlignment.Center
+Prj_Bonk.Close.TextTransparency = 1
+Prj_Bonk.Close.Visible = true
+Prj_Bonk.Close.AnchorPoint = Vector2.new(0.5, 0.5)
+Prj_Bonk.Close.ClipsDescendants = false
+
+Prj_Bonk.UICorner_3.Name = "UICorner"
+Prj_Bonk.UICorner_3.CornerRadius = UDim.new(0, 8)
+
+Prj_Bonk.UIStroke_2.Name = "UIStroke"
+Prj_Bonk.UIStroke_2.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+Prj_Bonk.UIStroke_2.Color = Color3.fromRGB(50,50,50)
+Prj_Bonk.UIStroke_2.LineJoinMode = Enum.LineJoinMode.Round
+Prj_Bonk.UIStroke_2.Thickness = 3
+Prj_Bonk.UIStroke_2.Transparency = 0
+Prj_Bonk.UIStroke_2.Enabled = true
+
+Prj_Bonk.Minimize.Name = "Minimize"
+Prj_Bonk.Minimize.ZIndex = 1
+Prj_Bonk.Minimize.Position = UDim2.new(0.864555538, 0, 0.470580548, 0)
+Prj_Bonk.Minimize.Size = UDim2.new(0, 20, 0, 20)
+Prj_Bonk.Minimize.BackgroundColor3 = Color3.fromRGB(0,255,0)
+Prj_Bonk.Minimize.BackgroundTransparency = 0
+Prj_Bonk.Minimize.Text = ""
+Prj_Bonk.Minimize.TextScaled = false
+Prj_Bonk.Minimize.TextSize = 14
+Prj_Bonk.Minimize.Font = Enum.Font.SourceSans
+Prj_Bonk.Minimize.TextColor3 = Color3.fromRGB(0,255,0)
+Prj_Bonk.Minimize.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Minimize.TextStrokeTransparency = 1
+Prj_Bonk.Minimize.TextWrapped = false
+Prj_Bonk.Minimize.TextXAlignment = Enum.TextXAlignment.Center
+Prj_Bonk.Minimize.TextYAlignment = Enum.TextYAlignment.Center
+Prj_Bonk.Minimize.TextTransparency = 1
+Prj_Bonk.Minimize.Visible = true
+Prj_Bonk.Minimize.AnchorPoint = Vector2.new(0.5, 0.5)
+Prj_Bonk.Minimize.ClipsDescendants = false
+
+Prj_Bonk.UICorner_4.Name = "UICorner"
+Prj_Bonk.UICorner_4.CornerRadius = UDim.new(0, 8)
+
+Prj_Bonk.UIStroke_3.Name = "UIStroke"
+Prj_Bonk.UIStroke_3.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+Prj_Bonk.UIStroke_3.Color = Color3.fromRGB(50,50,50)
+Prj_Bonk.UIStroke_3.LineJoinMode = Enum.LineJoinMode.Round
+Prj_Bonk.UIStroke_3.Thickness = 3
+Prj_Bonk.UIStroke_3.Transparency = 0
+Prj_Bonk.UIStroke_3.Enabled = true
+
+Prj_Bonk.Commands.Name = "Commands"
+Prj_Bonk.Commands.ZIndex = 1
+Prj_Bonk.Commands.Position = UDim2.new(0, 0, 0.138181821, 0)
+Prj_Bonk.Commands.Size = UDim2.new(0, 450, 0, 237)
+Prj_Bonk.Commands.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Commands.BackgroundTransparency = 1
+Prj_Bonk.Commands.Visible = true
+Prj_Bonk.Commands.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.Commands.ClipsDescendants = true
+Prj_Bonk.Commands.CanvasSize = UDim2.new(0, 0, 2, 0)
+Prj_Bonk.Commands.ScrollBarThickness = 12
+Prj_Bonk.Commands.ScrollingEnabled = true
+Prj_Bonk.Commands.BorderSizePixel = 0
+
+Prj_Bonk.UIListLayout.Name = "UIListLayout"
+Prj_Bonk.UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+Prj_Bonk.UIListLayout.Padding = UDim.new(0, 10)
+Prj_Bonk.UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+Prj_Bonk.UIListLayout.VerticalAlignment = Enum.VerticalAlignment.Top
+Prj_Bonk.UIListLayout.FillDirection = Enum.FillDirection.Vertical
+
+Prj_Bonk.TemplateButton.Name = "TemplateButton"
+Prj_Bonk.TemplateButton.ZIndex = 1
+Prj_Bonk.TemplateButton.Position = UDim2.new(0.0444444455, 0, -0.0672727302, 0)
+Prj_Bonk.TemplateButton.Size = UDim2.new(0, 400, 0, 50)
+Prj_Bonk.TemplateButton.BackgroundColor3 = Color3.fromRGB(118,118,118)
+Prj_Bonk.TemplateButton.BackgroundTransparency = 0
+Prj_Bonk.TemplateButton.Visible = true
+Prj_Bonk.TemplateButton.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.TemplateButton.ClipsDescendants = false
+Prj_Bonk.TemplateButton.BorderSizePixel = 0
+
+Prj_Bonk.UIStroke_4.Name = "UIStroke"
+Prj_Bonk.UIStroke_4.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+Prj_Bonk.UIStroke_4.Color = Color3.fromRGB(50,50,50)
+Prj_Bonk.UIStroke_4.LineJoinMode = Enum.LineJoinMode.Round
+Prj_Bonk.UIStroke_4.Thickness = 3
+Prj_Bonk.UIStroke_4.Transparency = 0
+Prj_Bonk.UIStroke_4.Enabled = true
+
+Prj_Bonk.UICorner_5.Name = "UICorner"
+Prj_Bonk.UICorner_5.CornerRadius = UDim.new(0, 8)
+
+Prj_Bonk.Name.Name = "Name"
+Prj_Bonk.Name.ZIndex = 1
+Prj_Bonk.Name.Position = UDim2.new(0.0133334352, 0, 0.0833337381, 0)
+Prj_Bonk.Name.Size = UDim2.new(0, 215, 0, 35)
+Prj_Bonk.Name.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Name.BackgroundTransparency = 1
+Prj_Bonk.Name.Text = "Follow Bonk Squad"
+Prj_Bonk.Name.TextScaled = true
+Prj_Bonk.Name.TextSize = 14
+Prj_Bonk.Name.Font = Enum.Font.Arcade
+Prj_Bonk.Name.TextColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Name.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Name.TextStrokeTransparency = 1
+Prj_Bonk.Name.TextWrapped = true
+Prj_Bonk.Name.TextXAlignment = Enum.TextXAlignment.Center
+Prj_Bonk.Name.TextYAlignment = Enum.TextYAlignment.Center
+Prj_Bonk.Name.TextTransparency = 0
+Prj_Bonk.Name.Visible = true
+Prj_Bonk.Name.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.Name.ClipsDescendants = false
+
+Prj_Bonk.Button.Name = "Button"
+Prj_Bonk.Button.ZIndex = 1
+Prj_Bonk.Button.Position = UDim2.new(0.682500005, 0, 0.100000001, 0)
+Prj_Bonk.Button.Size = UDim2.new(0, 115, 0, 40)
+Prj_Bonk.Button.BackgroundColor3 = Color3.fromRGB(50,50,50)
+Prj_Bonk.Button.BackgroundTransparency = 0
+Prj_Bonk.Button.Text = "Execute:)"
+Prj_Bonk.Button.TextScaled = true
+Prj_Bonk.Button.TextSize = 14
+Prj_Bonk.Button.Font = Enum.Font.Arcade
+Prj_Bonk.Button.TextColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Button.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Button.TextStrokeTransparency = 1
+Prj_Bonk.Button.TextWrapped = true
+Prj_Bonk.Button.TextXAlignment = Enum.TextXAlignment.Center
+Prj_Bonk.Button.TextYAlignment = Enum.TextYAlignment.Center
+Prj_Bonk.Button.TextTransparency = 0
+Prj_Bonk.Button.Visible = true
+Prj_Bonk.Button.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.Button.ClipsDescendants = false
+
+Prj_Bonk.UICorner_6.Name = "UICorner"
+Prj_Bonk.UICorner_6.CornerRadius = UDim.new(0, 8)
+
+Prj_Bonk.UIStroke_5.Name = "UIStroke"
+Prj_Bonk.UIStroke_5.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+Prj_Bonk.UIStroke_5.Color = Color3.fromRGB(255,255,255)
+Prj_Bonk.UIStroke_5.LineJoinMode = Enum.LineJoinMode.Round
+Prj_Bonk.UIStroke_5.Thickness = 3
+Prj_Bonk.UIStroke_5.Transparency = 1
+Prj_Bonk.UIStroke_5.Enabled = true
+
+Prj_Bonk.TemplateSwitch.Name = "TemplateSwitch"
+Prj_Bonk.TemplateSwitch.ZIndex = 1
+Prj_Bonk.TemplateSwitch.Position = UDim2.new(0.0444444455, 0, -0.0672727302, 0)
+Prj_Bonk.TemplateSwitch.Size = UDim2.new(0, 400, 0, 50)
+Prj_Bonk.TemplateSwitch.BackgroundColor3 = Color3.fromRGB(118,118,118)
+Prj_Bonk.TemplateSwitch.BackgroundTransparency = 0
+Prj_Bonk.TemplateSwitch.Visible = true
+Prj_Bonk.TemplateSwitch.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.TemplateSwitch.ClipsDescendants = false
+Prj_Bonk.TemplateSwitch.BorderSizePixel = 0
+
+Prj_Bonk.UIStroke_6.Name = "UIStroke"
+Prj_Bonk.UIStroke_6.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+Prj_Bonk.UIStroke_6.Color = Color3.fromRGB(50,50,50)
+Prj_Bonk.UIStroke_6.LineJoinMode = Enum.LineJoinMode.Round
+Prj_Bonk.UIStroke_6.Thickness = 3
+Prj_Bonk.UIStroke_6.Transparency = 0
+Prj_Bonk.UIStroke_6.Enabled = true
+
+Prj_Bonk.UICorner_7.Name = "UICorner"
+Prj_Bonk.UICorner_7.CornerRadius = UDim.new(0, 8)
+
+Prj_Bonk.Name_2.Name = "Name"
+Prj_Bonk.Name_2.ZIndex = 1
+Prj_Bonk.Name_2.Position = UDim2.new(0.0133334352, 0, 0.0833337381, 0)
+Prj_Bonk.Name_2.Size = UDim2.new(0, 215, 0, 35)
+Prj_Bonk.Name_2.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Name_2.BackgroundTransparency = 1
+Prj_Bonk.Name_2.Text = "Follow Bonk Squad"
+Prj_Bonk.Name_2.TextScaled = true
+Prj_Bonk.Name_2.TextSize = 14
+Prj_Bonk.Name_2.Font = Enum.Font.Arcade
+Prj_Bonk.Name_2.TextColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Name_2.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Name_2.TextStrokeTransparency = 1
+Prj_Bonk.Name_2.TextWrapped = true
+Prj_Bonk.Name_2.TextXAlignment = Enum.TextXAlignment.Center
+Prj_Bonk.Name_2.TextYAlignment = Enum.TextYAlignment.Center
+Prj_Bonk.Name_2.TextTransparency = 0
+Prj_Bonk.Name_2.Visible = true
+Prj_Bonk.Name_2.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.Name_2.ClipsDescendants = false
+
+Prj_Bonk.Button_2.Name = "Button"
+Prj_Bonk.Button_2.ZIndex = 1
+Prj_Bonk.Button_2.Position = UDim2.new(0.682500005, 0, 0.100000001, 0)
+Prj_Bonk.Button_2.Size = UDim2.new(0, 115, 0, 40)
+Prj_Bonk.Button_2.BackgroundColor3 = Color3.fromRGB(50,50,50)
+Prj_Bonk.Button_2.BackgroundTransparency = 0
+Prj_Bonk.Button_2.Text = "Off"
+Prj_Bonk.Button_2.TextScaled = true
+Prj_Bonk.Button_2.TextSize = 14
+Prj_Bonk.Button_2.Font = Enum.Font.Arcade
+Prj_Bonk.Button_2.TextColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Button_2.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Button_2.TextStrokeTransparency = 1
+Prj_Bonk.Button_2.TextWrapped = true
+Prj_Bonk.Button_2.TextXAlignment = Enum.TextXAlignment.Center
+Prj_Bonk.Button_2.TextYAlignment = Enum.TextYAlignment.Center
+Prj_Bonk.Button_2.TextTransparency = 0
+Prj_Bonk.Button_2.Visible = true
+Prj_Bonk.Button_2.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.Button_2.ClipsDescendants = false
+
+Prj_Bonk.UICorner_8.Name = "UICorner"
+Prj_Bonk.UICorner_8.CornerRadius = UDim.new(0, 8)
+
+Prj_Bonk.UIStroke_7.Name = "UIStroke"
+Prj_Bonk.UIStroke_7.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+Prj_Bonk.UIStroke_7.Color = Color3.fromRGB(250,0,0)
+Prj_Bonk.UIStroke_7.LineJoinMode = Enum.LineJoinMode.Round
+Prj_Bonk.UIStroke_7.Thickness = 3
+Prj_Bonk.UIStroke_7.Transparency = 0
+Prj_Bonk.UIStroke_7.Enabled = true
+
+Prj_Bonk.Startup.Name = "Startup"
+Prj_Bonk.Startup.ZIndex = 1
+Prj_Bonk.Startup.Position = UDim2.new(0.499533147, 0, 0.5, 0)
+Prj_Bonk.Startup.Size = UDim2.new(0, 125, 0, 125)
+Prj_Bonk.Startup.BackgroundColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Startup.BackgroundTransparency = 0.25
+Prj_Bonk.Startup.Visible = false
+Prj_Bonk.Startup.AnchorPoint = Vector2.new(0.5, 0.5)
+Prj_Bonk.Startup.ClipsDescendants = false
+Prj_Bonk.Startup.BorderSizePixel = 0
+
+Prj_Bonk.UICorner_9.Name = "UICorner"
+Prj_Bonk.UICorner_9.CornerRadius = UDim.new(0, 8)
+
+Prj_Bonk.UIStroke_8.Name = "UIStroke"
+Prj_Bonk.UIStroke_8.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+Prj_Bonk.UIStroke_8.Color = Color3.fromRGB(50,50,50)
+Prj_Bonk.UIStroke_8.LineJoinMode = Enum.LineJoinMode.Round
+Prj_Bonk.UIStroke_8.Thickness = 3
+Prj_Bonk.UIStroke_8.Transparency = 0
+Prj_Bonk.UIStroke_8.Enabled = true
+
+Prj_Bonk.Title_2.Name = "Title"
+Prj_Bonk.Title_2.ZIndex = 1
+Prj_Bonk.Title_2.Position = UDim2.new(0.0320002437, 0, 0.0799999982, 0)
+Prj_Bonk.Title_2.Size = UDim2.new(0, 115, 0, 44)
+Prj_Bonk.Title_2.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Title_2.BackgroundTransparency = 1
+Prj_Bonk.Title_2.Text = "BONK HUB"
+Prj_Bonk.Title_2.TextScaled = true
+Prj_Bonk.Title_2.TextSize = 14
+Prj_Bonk.Title_2.Font = Enum.Font.Unknown
+Prj_Bonk.Title_2.TextColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Title_2.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Title_2.TextStrokeTransparency = 1
+Prj_Bonk.Title_2.TextWrapped = true
+Prj_Bonk.Title_2.TextXAlignment = Enum.TextXAlignment.Center
+Prj_Bonk.Title_2.TextYAlignment = Enum.TextYAlignment.Center
+Prj_Bonk.Title_2.TextTransparency = 0
+Prj_Bonk.Title_2.Visible = true
+Prj_Bonk.Title_2.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.Title_2.ClipsDescendants = false
+
+Prj_Bonk.Subtitle.Name = "Subtitle"
+Prj_Bonk.Subtitle.ZIndex = 1
+Prj_Bonk.Subtitle.Position = UDim2.new(0.0720002428, 0, 0.527999997, 0)
+Prj_Bonk.Subtitle.Size = UDim2.new(0, 105, 0, 39)
+Prj_Bonk.Subtitle.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Subtitle.BackgroundTransparency = 1
+Prj_Bonk.Subtitle.Text = "executing..."
+Prj_Bonk.Subtitle.TextScaled = true
+Prj_Bonk.Subtitle.TextSize = 14
+Prj_Bonk.Subtitle.Font = Enum.Font.Unknown
+Prj_Bonk.Subtitle.TextColor3 = Color3.fromRGB(255,255,255)
+Prj_Bonk.Subtitle.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+Prj_Bonk.Subtitle.TextStrokeTransparency = 1
+Prj_Bonk.Subtitle.TextWrapped = true
+Prj_Bonk.Subtitle.TextXAlignment = Enum.TextXAlignment.Center
+Prj_Bonk.Subtitle.TextYAlignment = Enum.TextYAlignment.Center
+Prj_Bonk.Subtitle.TextTransparency = 0.25
+Prj_Bonk.Subtitle.Visible = true
+Prj_Bonk.Subtitle.AnchorPoint = Vector2.new(0, 0)
+Prj_Bonk.Subtitle.ClipsDescendants = false
+
+
+--[[
+    BONK GUI FUNCTIONALITY
+    Place this code in a LocalScript (for example, StarterPlayerScripts).
+    Add your command definitions in Universal and Games near the bottom.
+
+    AddButton() creates a command definition. It does NOT display the command
+    until the Universal / matching Games list is loaded.
+]]
+
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+
+local LocalPlayer = Players.LocalPlayer
+local ScreenGui = Prj_Bonk.Prj_Bonk
+local Main = Prj_Bonk.Main
+local Commands = Prj_Bonk.Commands
+local ButtonTemplate = Prj_Bonk.TemplateButton
+local SwitchTemplate = Prj_Bonk.TemplateSwitch
+local ListLayout = Prj_Bonk.UIListLayout
+
+local CLICK_SOUND_ID = "rbxassetid://116080744084010"
+local HOVER_INFO = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local NORMAL_INFO = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+
+-- Keep the templates hidden. Each command gets its own clone.
+ButtonTemplate.Visible = false
+SwitchTemplate.Visible = false
+
+-- Let the scrolling frame resize to fit the commands.
+Commands.AutomaticCanvasSize = Enum.AutomaticSize.Y
+Commands.CanvasSize = UDim2.new(0, 0, 0, 0)
+Commands.ScrollBarThickness = 6
+ListLayout.Padding = UDim.new(0, 10)
+
+-- One reusable click sound.
+local ClickSound = Instance.new("Sound")
+ClickSound.Name = "BonkClickSound"
+ClickSound.SoundId = CLICK_SOUND_ID
+ClickSound.Volume = 0.7
+ClickSound.Parent = ScreenGui
+
+local function playClickSound()
+	ClickSound:Stop()
+	ClickSound.TimePosition = 0
+	ClickSound:Play()
+end
+
+local function tween(object, info, properties)
+	local animation = TweenService:Create(object, info, properties)
+	animation:Play()
+	return animation
+end
+
+local function connectButtonHover(button, stroke)
+	local originalSize = button.Size
+	local hoverSize = UDim2.new(
+		originalSize.X.Scale, originalSize.X.Offset + 6,
+		originalSize.Y.Scale, originalSize.Y.Offset + 4
+	)
+
+	button.MouseEnter:Connect(function()
+		tween(button, HOVER_INFO, {Size = hoverSize})
+		if stroke then
+			tween(stroke, HOVER_INFO, {Transparency = 0})
+		end
+	end)
+
+	button.MouseLeave:Connect(function()
+		tween(button, NORMAL_INFO, {Size = originalSize})
+		if stroke then
+			tween(stroke, NORMAL_INFO, {Transparency = 1})
+		end
+	end)
+end
+
+-- AddButton returns a definition that can be stored in Universal or Games.
+-- Types: "button", "switch", "slider".
+local function AddButton(name, kind, callback, config)
+	assert(type(name) == "string" and name ~= "", "AddButton: name must be a non-empty string")
+	assert(kind == "button" or kind == "switch" or kind == "slider",
+		'AddButton: type must be "button", "switch", or "slider"')
+	assert(type(callback) == "function", "AddButton: function must be a function")
+
+	if kind == "slider" then
+		assert(type(config) == "table", "AddButton: slider requires a config table")
+		assert(type(config.Min) == "number", "AddButton: slider config.Min must be a number")
+		assert(type(config.Default) == "number", "AddButton: slider config.Default must be a number")
+		assert(type(config.Max) == "number", "AddButton: slider config.Max must be a number")
+		assert(config.Min < config.Max, "AddButton: slider Min must be less than Max")
+		assert(config.Default >= config.Min and config.Default <= config.Max,
+			"AddButton: slider Default must be between Min and Max")
+	else
+		config = nil
+	end
+
+	return {
+		Name = name,
+		Type = kind,
+		Callback = callback,
+		Config = config
+	}
+end
+
+local function runCallback(callback, ...)
+	local ok, err = pcall(callback, ...)
+	if not ok then
+		warn("[BONK] Command callback error:", err)
+	end
+end
+
+local function addButtonCommand(definition)
+	local row = ButtonTemplate:Clone()
+	row.Name = definition.Name .. "_Command"
+	row.Visible = true
+	row.Parent = Commands
+
+	local label = row:FindFirstChild("Name")
+	local actionButton = row:FindFirstChild("Button")
+	local outline = actionButton and actionButton:FindFirstChildOfClass("UIStroke")
+
+	if label then
+		label.Text = definition.Name
+	end
+
+	if actionButton then
+		actionButton.Text = "Execute"
+		if outline then
+			outline.Transparency = 1
+			outline.Color = Color3.fromRGB(255, 255, 255)
+		end
+
+		connectButtonHover(actionButton, outline)
+		actionButton.Activated:Connect(function()
+			playClickSound()
+			runCallback(definition.Callback)
+		end)
+	end
+end
+
+local function addSwitchCommand(definition)
+	local row = SwitchTemplate:Clone()
+	row.Name = definition.Name .. "_Switch"
+	row.Visible = true
+	row.Parent = Commands
+
+	local label = row:FindFirstChild("Name")
+	local toggleButton = row:FindFirstChild("Button")
+	local outline = toggleButton and toggleButton:FindFirstChildOfClass("UIStroke")
+
+	if label then
+		label.Text = definition.Name
+	end
+
+	local enabled = false
+
+	local function updateSwitch()
+		if toggleButton then
+			toggleButton.Text = enabled and "On" or "Off"
+		end
+
+		if outline then
+			outline.Color = enabled
+				and Color3.fromRGB(0, 220, 90)
+				or Color3.fromRGB(250, 0, 0)
+			outline.Transparency = 0
+		end
+	end
+
+	if toggleButton then
+		updateSwitch()
+		connectButtonHover(toggleButton, nil)
+
+		toggleButton.Activated:Connect(function()
+			enabled = not enabled
+			playClickSound()
+			updateSwitch()
+			runCallback(definition.Callback, enabled)
+		end)
+	end
+end
+
+local function addSliderCommand(definition)
+	local config = definition.Config
+	local minimum = config.Min
+	local maximum = config.Max
+	local value = math.clamp(config.Default, minimum, maximum)
+
+	local row = Instance.new("Frame")
+	row.Name = definition.Name .. "_Slider"
+	row.Size = UDim2.new(0, 400, 0, 66)
+	row.BackgroundColor3 = Color3.fromRGB(118, 118, 118)
+	row.BackgroundTransparency = 0
+	row.BorderSizePixel = 0
+	row.Parent = Commands
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = row
+
+	local rowStroke = Instance.new("UIStroke")
+	rowStroke.Color = Color3.fromRGB(50, 50, 50)
+	rowStroke.Thickness = 3
+	rowStroke.Parent = row
+
+	local nameLabel = Instance.new("TextLabel")
+	nameLabel.Name = "Name"
+	nameLabel.Position = UDim2.new(0, 8, 0, 5)
+	nameLabel.Size = UDim2.new(0, 275, 0, 25)
+	nameLabel.BackgroundTransparency = 1
+	nameLabel.Font = Enum.Font.Arcade
+	nameLabel.Text = definition.Name
+	nameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	nameLabel.TextScaled = true
+	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+	nameLabel.Parent = row
+
+	local valueLabel = Instance.new("TextLabel")
+	valueLabel.Name = "Value"
+	valueLabel.Position = UDim2.new(1, -83, 0, 5)
+	valueLabel.Size = UDim2.new(0, 73, 0, 25)
+	valueLabel.BackgroundTransparency = 1
+	valueLabel.Font = Enum.Font.Arcade
+	valueLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	valueLabel.TextScaled = true
+	valueLabel.TextXAlignment = Enum.TextXAlignment.Right
+	valueLabel.Parent = row
+
+	local track = Instance.new("Frame")
+	track.Name = "Track"
+	track.Position = UDim2.new(0, 12, 0, 42)
+	track.Size = UDim2.new(1, -24, 0, 10)
+	track.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+	track.BorderSizePixel = 0
+	track.Parent = row
+
+	local trackCorner = Instance.new("UICorner")
+	trackCorner.CornerRadius = UDim.new(1, 0)
+	trackCorner.Parent = track
+
+	local fill = Instance.new("Frame")
+	fill.Name = "Fill"
+	fill.Size = UDim2.new((value - minimum) / (maximum - minimum), 0, 1, 0)
+	fill.BackgroundColor3 = Color3.fromRGB(235, 235, 235)
+	fill.BorderSizePixel = 0
+	fill.Parent = track
+
+	local fillCorner = Instance.new("UICorner")
+	fillCorner.CornerRadius = UDim.new(1, 0)
+	fillCorner.Parent = fill
+
+	local knob = Instance.new("Frame")
+	knob.Name = "Knob"
+	knob.AnchorPoint = Vector2.new(0.5, 0.5)
+	knob.Position = UDim2.new((value - minimum) / (maximum - minimum), 0, 0.5, 0)
+	knob.Size = UDim2.new(0, 16, 0, 16)
+	knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	knob.BorderSizePixel = 0
+	knob.Parent = track
+
+	local knobCorner = Instance.new("UICorner")
+	knobCorner.CornerRadius = UDim.new(1, 0)
+	knobCorner.Parent = knob
+
+	local knobStroke = Instance.new("UIStroke")
+	knobStroke.Color = Color3.fromRGB(35, 35, 35)
+	knobStroke.Thickness = 2
+	knobStroke.Parent = knob
+
+	local dragArea = Instance.new("TextButton")
+	dragArea.Name = "DragArea"
+	dragArea.Size = UDim2.new(1, 0, 1, 12)
+	dragArea.Position = UDim2.new(0, 0, 0, -6)
+	dragArea.BackgroundTransparency = 1
+	dragArea.Text = ""
+	dragArea.Parent = track
+	dragArea.ZIndex = knob.ZIndex + 1
+
+	local dragging = false
+	local lastCallbackValue = nil
+
+	local function setValueFromX(screenX)
+		local width = math.max(track.AbsoluteSize.X, 1)
+		local relativeX = math.clamp(
+			(screenX - track.AbsolutePosition.X) / width,
+			0,
+			1
+		)
+
+		local newValue = minimum + (maximum - minimum) * relativeX
+		value = math.clamp(math.floor(newValue + 0.5), minimum, maximum)
+
+		local percentage = (value - minimum) / (maximum - minimum)
+		fill:TweenSize(
+			UDim2.new(percentage, 0, 1, 0),
+			Enum.EasingDirection.Out,
+			Enum.EasingStyle.Quad,
+			0.08,
+			true
+		)
+		knob:TweenPosition(
+			UDim2.new(percentage, 0, 0.5, 0),
+			Enum.EasingDirection.Out,
+			Enum.EasingStyle.Quad,
+			0.08,
+			true
+		)
+		valueLabel.Text = tostring(value)
+
+		if value ~= lastCallbackValue then
+			lastCallbackValue = value
+			runCallback(definition.Callback, value)
+		end
+	end
+
+	valueLabel.Text = tostring(value)
+	lastCallbackValue = value
+
+	dragArea.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			playClickSound()
+			setValueFromX(input.Position.X)
+		end
+	end)
+
+	UserInputService.InputChanged:Connect(function(input)
+		if dragging and (
+			input.UserInputType == Enum.UserInputType.MouseMovement
+				or input.UserInputType == Enum.UserInputType.Touch
+			) then
+			setValueFromX(input.Position.X)
+		end
+	end)
+
+	UserInputService.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+		end
+	end)
+
+	-- Apply the initial slider value once.
+	runCallback(definition.Callback, value)
+end
+
+local function loadCommand(definition)
+	if type(definition) ~= "table" then
+		warn("[BONK] Ignored invalid command definition.")
+		return
+	end
+
+	if definition.Type == "button" then
+		addButtonCommand(definition)
+	elseif definition.Type == "switch" then
+		addSwitchCommand(definition)
+	elseif definition.Type == "slider" then
+		addSliderCommand(definition)
+	else
+		warn("[BONK] Unknown command type:", definition.Type)
+	end
+end
+
+local function loadCommandList(commandList)
+	if type(commandList) ~= "table" then
+		return
+	end
+
+	for _, definition in ipairs(commandList) do
+		loadCommand(definition)
+	end
+end
+
+-- Minimize into a draggable BONK square.
+local floatingButton = Instance.new("TextButton")
+floatingButton.Name = "BonkFloatingButton"
+floatingButton.Size = UDim2.new(0, 68, 0, 68)
+floatingButton.Position = UDim2.new(0, 24, 0.5, -34)
+floatingButton.AnchorPoint = Vector2.new(0, 0)
+floatingButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+floatingButton.BackgroundTransparency = 0.25
+floatingButton.Text = "BONK"
+floatingButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+floatingButton.TextTransparency = 0
+floatingButton.TextScaled = true
+floatingButton.Font = Enum.Font.Arcade
+floatingButton.Visible = false
+floatingButton.AutoButtonColor = false
+floatingButton.Parent = ScreenGui
+floatingButton.ZIndex = 20
+
+local floatingCorner = Instance.new("UICorner")
+floatingCorner.CornerRadius = UDim.new(0, 8)
+floatingCorner.Parent = floatingButton
+
+local floatingStroke = Instance.new("UIStroke")
+floatingStroke.Color = Color3.fromRGB(255, 255, 255)
+floatingStroke.Thickness = 3
+floatingStroke.Transparency = 0
+floatingStroke.Parent = floatingButton
+
+local draggingFloating = false
+local draggedFloating = false
+local dragStart
+local buttonStart
+local dragInput
+
+floatingButton.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1
+		or input.UserInputType == Enum.UserInputType.Touch then
+		draggingFloating = true
+		draggedFloating = false
+		dragStart = input.Position
+		buttonStart = floatingButton.Position
+
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				draggingFloating = false
+			end
+		end)
+	end
+end)
+
+floatingButton.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseMovement
+		or input.UserInputType == Enum.UserInputType.Touch then
+		dragInput = input
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if draggingFloating and input == dragInput then
+		local delta = input.Position - dragStart
+		if delta.Magnitude > 5 then
+			draggedFloating = true
+		end
+		floatingButton.Position = UDim2.new(
+			buttonStart.X.Scale,
+			buttonStart.X.Offset + delta.X,
+			buttonStart.Y.Scale,
+			buttonStart.Y.Offset + delta.Y
+		)
+	end
+end)
+
+local minimized = false
+
+local function minimizeGui()
+	if minimized then
+		return
+	end
+
+	minimized = true
+	playClickSound()
+	floatingButton.Visible = true
+	floatingButton.Size = UDim2.new(0, 0, 0, 0)
+	tween(Main, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+		Size = UDim2.new(0, 0, 0, 0),
+		BackgroundTransparency = 1
+	}).Completed:Connect(function()
+		if minimized then
+			Main.Visible = false
+		end
+	end)
+	tween(floatingButton, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Size = UDim2.new(0, 68, 0, 68)
+	})
+end
+
+local function restoreGui()
+	if not minimized then
+		return
+	end
+
+	minimized = false
+	playClickSound()
+	Main.Visible = true
+	Main.Size = UDim2.new(0, 0, 0, 0)
+	Main.BackgroundTransparency = 1
+
+	tween(floatingButton, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+		Size = UDim2.new(0, 0, 0, 0)
+	}).Completed:Connect(function()
+		if not minimized then
+			floatingButton.Visible = false
+		end
+	end)
+
+	tween(Main, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Size = UDim2.new(0, 450, 0, 275),
+		BackgroundTransparency = 0.25
+	})
+end
+
+floatingStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+floatingButton.Activated:Connect(function()
+	if not draggedFloating then
+		restoreGui()
+	end
+end)
+
+Prj_Bonk.Minimize.Activated:Connect(minimizeGui)
+
+Prj_Bonk.Close.Activated:Connect(function()
+	playClickSound()
+	ScreenGui:Destroy()
+end)
+
+-- Main window buttons get a small hover response.
+connectButtonHover(Prj_Bonk.Close, Prj_Bonk.UIStroke_2)
+connectButtonHover(Prj_Bonk.Minimize, Prj_Bonk.UIStroke_3)
+
+-- Make the main window draggable from its top bar.
+do
+	local draggingMain = false
+	local dragStartMain
+	local startPosition
+
+	Prj_Bonk.TopBar.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch then
+			draggingMain = true
+			dragStartMain = input.Position
+			startPosition = Main.Position
+		end
+	end)
+
+	UserInputService.InputChanged:Connect(function(input)
+		if draggingMain and (
+			input.UserInputType == Enum.UserInputType.MouseMovement
+				or input.UserInputType == Enum.UserInputType.Touch
+			) then
+			local delta = input.Position - dragStartMain
+			Main.Position = UDim2.new(
+				startPosition.X.Scale,
+				startPosition.X.Offset + delta.X,
+				startPosition.Y.Scale,
+				startPosition.Y.Offset + delta.Y
+			)
+		end
+	end)
+
+	UserInputService.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch then
+			draggingMain = false
+		end
+	end)
+end
+
+-- COMMAND DEFINITIONS --------------------------------------------------------
+-- Universal commands appear in every experience.
+local Universal = {
+	-- Example:
+	-- AddButton("Example", "button", function()
+	--     print("Example clicked")
+	-- end),
+}
+
+-- Game-specific commands only appear when game.PlaceId matches the key.
+local Games = {
+	-- [123456789] = {
+	--     AddButton("Game Command", "button", function()
+	--         print("This command is for game 123456789")
+	--     end),
+	--
+	--     AddButton("Example Switch", "switch", function(enabled)
+	--         print("Switch enabled:", enabled)
+	--     end),
+	--
+	--     AddButton("Example Slider", "slider", function(value)
+	--         print("Slider value:", value)
+	--     end, {
+	--         Min = 1,
+	--         Default = 16,
+	--         Max = 100
+	--     }),
+	-- },
+}
+
+-- Clear any existing template rows, then load universal + matching game rows.
+for _, child in ipairs(Commands:GetChildren()) do
+	if child ~= ListLayout and child ~= ButtonTemplate and child ~= SwitchTemplate then
+		child:Destroy()
+	end
+end
+
+loadCommandList(Universal)
+loadCommandList(Games[game.PlaceId])
+
+-- Startup card, then reveal the main window.
+Prj_Bonk.Startup.Visible = true
+Prj_Bonk.Startup.Size = UDim2.new(0, 0, 0, 0)
+Main.Visible = false
+
+tween(Prj_Bonk.Startup, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+	Size = UDim2.new(0, 125, 0, 125)
+})
+
+task.delay(1.15, function()
+	if not ScreenGui.Parent then
+		return
+	end
+
+	tween(Prj_Bonk.Startup, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+		Size = UDim2.new(0, 0, 0, 0)
+	}).Completed:Wait()
+
+	if not ScreenGui.Parent then
+		return
+	end
+
+	Prj_Bonk.Startup.Visible = false
+	Main.Visible = true
+	Main.Size = UDim2.new(0, 0, 0, 0)
+	tween(Main, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Size = UDim2.new(0, 450, 0, 275)
+	})
+end)
